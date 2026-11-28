@@ -6,11 +6,12 @@ https://github.com/twl8n/garden-rov-arduino
 
 Another potential use is a rear view or backup camera for car or truck.
 
-My camweb1 sketch is minimal camera video streaming via wifi to a web browser. It is nice to be able to update the ESP32 via WiFi instead of via a usb cable. Once the camera is installed in the UGV, there won't be a usb cable connection to my desktop computer.
+Use cabweb1. My camweb1 sketch is minimal camera video streaming via wifi to a web browser. It is nice to be able to update the ESP32 via WiFi instead of via a usb cable. Once the camera is installed in the UGV, there won't be a usb cable connection to my desktop computer.
 
-Hook the esp32 camera to the computer via usb, upload an OTA-capable sketch. Unplug the ESP32, mount it
+Connect the esp32 camera to the computer via usb, upload an OTA-capable sketch. Unplug the ESP32, mount it
 somewhere (like on a robot UGV). Give it 5V power. Now do updates via OTA and wifi.
 
+CameraWebServer is the original template code, used for debugging, and as code examples. Do not use.
 
 ### TODO
 

@@ -238,20 +238,26 @@ void setup() {
   config.pixel_format = PIXFORMAT_JPEG; 
   
   // s->set_framesize(s, FRAMESIZE_XGA); // 10 heaven only knows where this is defined
+  // config.frame_size = FRAMESIZE_SVGA; // slightly less lag than XGA?, VGA is slightly less than SVGA
   config.frame_size = FRAMESIZE_XGA;
+  config.jpeg_quality = 15; // originally 12, higher number is less lag, poorer quality
+  config.fb_count = 3; // originally 1, I think 3 might have less lag?
 
-  // Unclear if svga is faster. Maybe it is?
-  // clean up this section. We have psram, but we want lower lag and will compromise to get it
-  if(psramFound() && 0){
-    Serial.println("Found psram, using UXGA framesize");
-    config.frame_size = FRAMESIZE_UXGA;
-    config.jpeg_quality = 10;
-    config.fb_count = 2;
-  } else {
-    Serial.println("No psram, using SVGA framesize");
-    config.frame_size = FRAMESIZE_SVGA;
-    config.jpeg_quality = 15; // originally 12
-    config.fb_count = 3; // originally 1, I think 3 might have less lag?
+  // disable this until I figure out what to do with it.
+  if (0) {
+    // Unclear if svga is faster. Maybe it is?
+    // clean up this section. We have psram, but we want lower lag and will compromise to get it
+    if(psramFound() && 0){
+      Serial.println("Found psram, using UXGA framesize");
+      config.frame_size = FRAMESIZE_UXGA;
+      config.jpeg_quality = 10;
+      config.fb_count = 2;
+    } else {
+      Serial.println("No psram, using SVGA framesize");
+      config.frame_size = FRAMESIZE_SVGA;
+      config.jpeg_quality = 15; // originally 12
+      config.fb_count = 3; // originally 1, I think 3 might have less lag?
+    }
   }
   
   // Camera init
@@ -266,7 +272,32 @@ void setup() {
   s->set_aec2(s, 1);
   s->set_brightness(s, 1);
   s->set_bpc(s, 1); // enable
-  s->set_wpc(s, 1);
+  s->set_wpc(s, 1); // makes a big difference in eliminating white spots in the image
+  // lens correction, on is better
+  // raw GMA on is better
+  // settings A:
+  // AGC disable, Gain set to 3-5
+  // AEC sensor enable
+  // AE level 0 (doesn't seem to do anything)
+  
+  // settings B: (lower lag?)
+  // SVGA
+  // Quality 30 (4 to 63, higher is lower lag)
+  // AWB disable
+  // AWB gain disable
+  // AEC DSP disable
+  // Exposure 500
+  // AGC disable
+  // Gain 5 (1 to 31)
+  // raw GMA enable
+  // lens correction enable
+
+  // Fairly good auto-gain
+  // AEC sensor enable
+  // AEC DSP disable
+  // AE level 0 (-2 darker, +2 brighter)
+  // AGC enable
+  // Gain ceiling 50ish
 
 
   // Wi-Fi connection
